@@ -23,7 +23,7 @@ Opinions are my own.
 
 ## Lab
 
-### LAB-01 — Rex E2E Encryption POC
+### LAB-01: Rex E2E Encryption POC
 
 Working proof-of-concept demonstrating end-to-end encrypted relay messaging (Ed25519 identity keys, ephemeral X25519 ECDH, HKDF-SHA256 session derivation, AES-256-GCM authenticated encryption, and a cryptographically blind TCP relay with --tamper detection) plus an interactive Three.js 3D packet-flow visualizer.
 
@@ -33,6 +33,27 @@ Tags: crypto, e2e, three.js
 - GitHub Repo: https://github.com/cparikh-lab/rex-e2e-poc
 - Read Walkthrough: https://cparikh-lab.github.io/notes/how-encryption-on-rex-works
 - X Article: https://x.com/cparikh_/status/2137624016152359070
+
+### LAB-02: Android APK Architecture & Evidence v2 Benchmark
+
+Clean-room static inspection CLI, reusable agent skill, and interactive Three.js 3D APK explorer testing the 500K-star REA (morluto/rea) vs. lean CLI (leanrea) hypothesis across 4 production Android APKs (Telegram 13.4.6, Brave 1.101.68, WhatsApp 2.27.1.71, Signal 8.39.5).
+
+Tags: android, static-analysis, three.js
+
+Metrics:
+- Unfiltered raw CLI: 24.47 MB (538,617 lines, ~6.12M tokens)
+- Evidence v2 (15 records): 28.3 KB (~7,069 tokens, 865.4x smaller than raw CLI)
+- Expert-filtered CLI: 12.8 KB (~3,208 tokens)
+
+Finding: Token compression is not why evidence contracts win. An expert-filtered CLI bundle is smaller than full Evidence v2. The contract adds correctness and auditability: it catches silent CLI traps, while explicit limitations[] and SHA-256 provenance make each observation reproducible and bound what an agent can conclude from it.
+
+Traps:
+- readelf without -W: truncates 720 Signal Rust JNI symbols.
+- unzip -l: overcounts native footprint by 4.23x on Telegram and 3.93x on Signal.
+- file: mislabels WhatsApp Superpack libs.so as "not stripped".
+
+- Live 3D Demo: https://cparikh-lab.github.io/rea-evidence-poc/
+- GitHub Repo: https://github.com/cparikh-lab/rea-evidence-poc
 
 ## Writing
 
