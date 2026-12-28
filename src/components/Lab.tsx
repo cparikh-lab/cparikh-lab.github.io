@@ -17,6 +17,40 @@ export function Lab() {
             </div>
             <h3>{project.title}</h3>
             <p>{project.summary}</p>
+            {project.metrics && project.metrics.length > 0 ? (
+              <div className="lab-block">
+                <p className="kicker">Metrics</p>
+                <dl className="lab-facts">
+                  {project.metrics.map((metric) => (
+                    <div key={metric.label} className="lab-fact">
+                      <dt>{metric.label}</dt>
+                      <dd>{metric.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ) : null}
+            {project.finding ? (
+              <div className="lab-block">
+                <p className="kicker">Finding</p>
+                <p>{project.finding}</p>
+              </div>
+            ) : null}
+            {project.traps && project.traps.length > 0 ? (
+              <div className="lab-block">
+                <p className="kicker">Traps</p>
+                <dl className="lab-facts">
+                  {project.traps.map((trap) => (
+                    <div key={trap.command} className="lab-fact">
+                      <dt>
+                        <code>{trap.command}</code>
+                      </dt>
+                      <dd>{trap.detail}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ) : null}
             <ul className="link-row">
               {project.links.map((link) => (
                 <li key={link.label}>

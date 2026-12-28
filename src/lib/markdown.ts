@@ -1,5 +1,5 @@
 import { articles } from '../data/articles'
-import { projects } from '../data/projects'
+import { projects, type Project } from '../data/projects'
 import { site } from '../data/site'
 
 function escapeHtml(value: string): string {
@@ -50,15 +50,45 @@ export function renderMarkdown(source: string): string {
   return html.join('\n')
 }
 
+function projectMarkdown(project: Project): string {
+  const links = project.links
+    .map((link) => `  - ${link.label}: ${absoluteHref(link.href)}`)
+    .join('\n')
+
+  const sections = [
+    `### ${project.id}: ${project.title}`,
+    project.summary,
+    `Tags: ${project.tags.join(', ')}`,
+  ]
+
+  if (project.metrics && project.metrics.length > 0) {
+    sections.push(
+      [
+        'Metrics:',
+        ...project.metrics.map((metric) => `- ${metric.label}: ${metric.value}`),
+      ].join('\n'),
+    )
+  }
+
+  if (project.finding) {
+    sections.push(`Finding: ${project.finding}`)
+  }
+
+  if (project.traps && project.traps.length > 0) {
+    sections.push(
+      [
+        'Traps:',
+        ...project.traps.map((trap) => `- ${trap.command}: ${trap.detail}`),
+      ].join('\n'),
+    )
+  }
+
+  sections.push(links)
+  return sections.join('\n\n')
+}
+
 export function siteMarkdown(): string {
-  const lab = projects
-    .map((project) => {
-      const links = project.links
-        .map((link) => `  - ${link.label}: ${absoluteHref(link.href)}`)
-        .join('\n')
-      return `### ${project.id} — ${project.title}\n\n${project.summary}\n\nTags: ${project.tags.join(', ')}\n\n${links}`
-    })
-    .join('\n\n')
+  const lab = projects.map(projectMarkdown).join('\n\n')
 
   const writing = articles
     .map((article) => {
