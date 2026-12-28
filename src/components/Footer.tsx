@@ -6,6 +6,7 @@ export function Footer() {
       <p>
         {site.handle} · <a href="/llms.txt">llms.txt</a>
       </p>
+      <p className="footer-note">{site.disclaimer}</p>
     </footer>
   )
 }

@@ -72,13 +72,20 @@ export function siteMarkdown(): string {
     .join('\n\n')
 
   const links = site.links.map((link) => `- ${link.label}: ${link.href}`).join('\n')
+  const background = site.background.map((item) => `- ${item}`).join('\n')
 
   return `# ${site.name}
 
-> ${site.bio}
+> ${site.intro}
 
 Handle: \`${site.handle}\`
 Site: ${site.url}
+
+## Background
+
+${background}
+
+${site.disclaimer}
 
 ## Links
 
