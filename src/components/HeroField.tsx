@@ -9,7 +9,7 @@ function readColors(theme: 'light' | 'dark') {
   if (theme === 'dark') {
     return { node: 0xd8d4cc, line: 0x6f6b64, packet: 0xf0ece4 }
   }
-  return { node: 0x2a2a28, line: 0x9a968e, packet: 0x1a1a18 }
+  return { node: 0x1c1c1a, line: 0x6f6c66, packet: 0x161614 }
 }
 
 export function HeroField({ theme }: HeroFieldProps) {
@@ -91,7 +91,7 @@ export function HeroField({ theme }: HeroFieldProps) {
     const lineMaterial = new THREE.LineBasicMaterial({
       color: colors.line,
       transparent: true,
-      opacity: 0.35,
+      opacity: 0.48,
     })
     group.add(new THREE.LineSegments(lineGeometry, lineMaterial))
 
@@ -138,7 +138,8 @@ export function HeroField({ theme }: HeroFieldProps) {
 
     let frame = 0
     let running = true
-    const clock = new THREE.Clock()
+    const timer = new THREE.Timer()
+    timer.connect(document)
 
     const render = () => {
       applyTheme()
@@ -147,7 +148,8 @@ export function HeroField({ theme }: HeroFieldProps) {
 
     const tick = () => {
       if (!running) return
-      const dt = clock.getDelta()
+      timer.update()
+      const dt = timer.getDelta()
       pointer.x += (target.x - pointer.x) * 0.04
       pointer.y += (target.y - pointer.y) * 0.04
       group.rotation.y = pointer.x * 0.18
@@ -171,7 +173,7 @@ export function HeroField({ theme }: HeroFieldProps) {
         window.cancelAnimationFrame(frame)
       } else if (!reduced) {
         running = true
-        clock.getDelta()
+        timer.update()
         frame = window.requestAnimationFrame(tick)
       }
     }
@@ -197,6 +199,7 @@ export function HeroField({ theme }: HeroFieldProps) {
       lineMaterial.dispose()
       packetGeometry.dispose()
       packetMaterial.dispose()
+      timer.dispose()
       renderer.dispose()
     }
   }, [theme])
