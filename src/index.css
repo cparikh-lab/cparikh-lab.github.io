@@ -251,6 +251,10 @@ button {
   line-height: 1.5;
 }
 
+.background li {
+  white-space: nowrap;
+}
+
 .background li:not(:last-child)::after {
   content: '·';
   margin: 0 0.55rem;
@@ -432,9 +436,16 @@ button {
   .main {
     padding-top: 1.8rem;
   }
+}
+
+@media (max-width: 760px) {
+  .background {
+    flex-direction: column;
+    gap: 0.18rem;
+  }
 
   .background li:not(:last-child)::after {
-    margin: 0 0.45rem;
+    content: none;
   }
 }
 
