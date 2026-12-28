@@ -1,0 +1,79 @@
+# Chintan Parikh
+
+> Android TV app @Netflix · ex-Apple · CMU · Mountain View, CA · opinions are my own
+
+Handle: `cparikh-lab`
+Site: https://cparikh-lab.github.io
+
+## Links
+
+- X: https://x.com/cparikh_
+- GitHub: https://github.com/cparikh-lab
+- LinkedIn: https://www.linkedin.com/in/chintan09/
+
+## Lab
+
+### LAB-01 — Rex E2E Encryption POC
+
+Working proof-of-concept demonstrating end-to-end encrypted relay messaging (Ed25519 identity keys, ephemeral X25519 ECDH, HKDF-SHA256 session derivation, AES-256-GCM authenticated encryption, and a cryptographically blind TCP relay with --tamper detection) plus an interactive Three.js 3D packet-flow visualizer.
+
+Tags: crypto, e2e, three.js
+
+- Live 3D Demo: https://cparikh-lab.github.io/rex-e2e-poc/
+- GitHub Repo: https://github.com/cparikh-lab/rex-e2e-poc
+- Read Walkthrough: https://cparikh-lab.github.io/notes/how-encryption-on-rex-works
+- X Article: https://x.com/cparikh_/status/2137624016152359070
+
+## Writing
+
+### How Encryption on Rex Works
+
+- Date: 2026-12-28
+- Kind: article
+- URL: https://cparikh-lab.github.io/notes/how-encryption-on-rex-works
+
+A concise walkthrough of the Rex E2E encryption POC: identity keys, ephemeral handshake, session derivation, authenticated encryption, and tamper detection.
+
+Rex is a working proof-of-concept for end-to-end encrypted relay messaging. Two devices exchange messages through a TCP relay that forwards bytes and cannot read them. The live demo visualizes that packet flow in 3D; this note is the protocol underneath.
+
+## 1. Device identity keys (Ed25519)
+
+Each device generates a long-term Ed25519 keypair. The public key is the device identity. Handshake messages are signed with the matching private key so a peer can bind a session to that identity and reject impersonation. Identity keys authenticate the devices. They are not the keys that encrypt message payloads.
+
+## 2. Ephemeral X25519 ECDH handshake and forward secrecy
+
+For each session, both sides generate fresh X25519 keypairs and exchange the ephemeral public keys. X25519 ECDH produces a shared secret that neither the relay nor a passive observer can compute from the public values alone.
+
+The ephemeral private keys are discarded when the session ends. Compromise of a long-term Ed25519 identity key later does not recover past session secrets. That is forward secrecy: yesterday's traffic stays closed even if today's identity key leaks.
+
+## 3. HKDF-SHA256 session key derivation
+
+The ECDH shared secret is not used directly as an AES key. HKDF-SHA256 extracts entropy from that secret and expands it into a 256-bit session key, bound to this protocol with a context string. Derivation keeps the raw Diffie-Hellman output out of the cipher and gives both peers the same symmetric key without sending it on the wire.
+
+## 4. AES-256-GCM authenticated encryption
+
+Message payloads are encrypted with AES-256-GCM. GCM provides confidentiality and an authentication tag over the ciphertext. The TCP relay is cryptographically blind: it sees packet timing, lengths, and opaque ciphertext. It does not see plaintext, session keys, or identity private keys.
+
+## 5. Tamper detection
+
+GCM verifies the authentication tag before a packet is accepted. Flip any byte of the ciphertext, nonce, or associated data and verification fails; the packet is dropped. The POC relay can be started with `--tamper` to demonstrate this: a modified packet does not decrypt, and the receiver reports the failure instead of emitting corrupted plaintext.
+
+## What the relay can and cannot see
+
+The relay can route packets. It cannot read messages, forge a valid GCM tag without the session key, or silently rewrite a packet. End-to-end encryption here means the endpoints hold the keys; the middle only moves bytes.
+
+### Running Codex with DeepSeek V4.1 Flash 1214
+
+- Date: 2026-12-28
+- Kind: note
+- URL: https://x.com/cparikh_/status/2137599450394546196
+
+Separating harness (Codex) from model (DeepSeek V4.1 Flash 1214) via OpenRouter. Parallel tool calls, a Terminal-Bench 4.1 jump from 39.2 to 61.1, and MIT open weights made the swap straightforward.
+
+### Migrating to Rex
+
+- Date: 2026-12-28
+- Kind: note
+- URL: https://x.com/cparikh_/status/2137593976458743980
+
+Moved from Ghostty to Rex: libghostty, persistent sessions without tmux, native coding-agent status, and an encrypted iOS app that reaches the laptop even over work VPN.
