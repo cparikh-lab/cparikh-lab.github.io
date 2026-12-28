@@ -5,7 +5,15 @@ export function Identity() {
     <section className="identity">
       <p className="kicker">Personal engineering lab</p>
       <h1>{site.name}</h1>
-      <p className="bio">{site.bio}</p>
+      <p className="bio">{site.intro}</p>
+      <div className="background-block">
+        <p className="kicker">Background</p>
+        <ul className="background">
+          {site.background.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </div>
       <ul className="socials">
         {site.links.map((link) => (
           <li key={link.href}>
