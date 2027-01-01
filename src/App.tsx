@@ -5,7 +5,6 @@ import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { Identity } from './components/Identity'
 import { Lab } from './components/Lab'
-import { Writing } from './components/Writing'
 
 const HeroField = lazy(() =>
   import('./components/HeroField').then((module) => ({ default: module.HeroField })),
@@ -118,7 +117,6 @@ export default function App() {
           <>
             <Identity />
             <Lab />
-            <Writing />
           </>
         )}
       </main>

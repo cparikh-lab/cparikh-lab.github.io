@@ -2,7 +2,7 @@ export const site = {
   name: 'Chintan Parikh',
   handle: 'cparikh-lab',
   intro:
-    'Software engineer working on the Netflix Android TV app, previously at Apple and Pearl Automation, with an MS in ECE from Carnegie Mellon. I build systems prototypes, crypto walkthroughs, and AI tooling experiments here.',
+    'I work on the Netflix Android TV app. This is my page for learning and building in public.',
   background: [
     'Netflix (Android TV)',
     'Apple',

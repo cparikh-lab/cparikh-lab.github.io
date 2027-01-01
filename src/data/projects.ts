@@ -30,7 +30,7 @@ export const projects: Project[] = [
     id: 'LAB-01',
     title: 'Rex E2E Encryption POC',
     summary:
-      'Working proof-of-concept demonstrating end-to-end encrypted relay messaging (Ed25519 identity keys, ephemeral X25519 ECDH, HKDF-SHA256 session derivation, AES-256-GCM authenticated encryption, and a cryptographically blind TCP relay with --tamper detection) plus an interactive Three.js 3D packet-flow visualizer.',
+      'End-to-end encrypted relay messaging between two devices, with an interactive 3D view of the packet flow.',
     tags: ['crypto', 'e2e', 'three.js'],
     links: [
       {
@@ -58,7 +58,7 @@ export const projects: Project[] = [
     id: 'LAB-02',
     title: 'Android APK Architecture & Evidence v2 Benchmark',
     summary:
-      'Clean-room static inspection CLI, reusable agent skill, and interactive Three.js 3D APK explorer testing the 500K-star REA (morluto/rea) vs. lean CLI (leanrea) hypothesis across 4 production Android APKs (Telegram 13.4.6, Brave 1.101.68, WhatsApp 2.27.1.71, Signal 8.39.5).',
+      'Clean-room static APK inspection CLI and agent skill, benchmarked across four production Android apps.',
     tags: ['android', 'static-analysis', 'three.js'],
     metrics: [
       {
